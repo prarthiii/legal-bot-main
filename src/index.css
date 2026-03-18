@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --color-legal-blue: #1E40AF;
+  --color-legal-dark: #111827;
+  --color-legal-accent: #3B82F6;
+  --color-legal-gold: #D97706;
+}
+
+@layer base {
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border-color: #f1f5f9;
+    --accent-color: #1e40af;
+    --card-bg: #ffffff;
+  }
+
+  [data-theme='dark'] {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+    --accent-color: #3b82f6;
+    --card-bg: #1e293b;
+  }
+
+  [data-theme='sepia'] {
+    --bg-primary: #f4ecd8;
+    --bg-secondary: #e8dfc8;
+    --text-primary: #433422;
+    --text-secondary: #5f4b32;
+    --border-color: #dcd1b8;
+    --accent-color: #8b4513;
+    --card-bg: #fdf6e3;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+.markdown-body h1 { @apply text-2xl font-bold mb-4 mt-6; color: var(--text-primary); }
+.markdown-body h2 { @apply text-xl font-bold mb-3 mt-5; color: var(--text-primary); }
+.markdown-body h3 { @apply text-lg font-bold mb-2 mt-4; color: var(--text-primary); }
+.markdown-body p { @apply mb-4 leading-relaxed; color: var(--text-secondary); }
+.markdown-body ul { @apply list-disc pl-6 mb-4; color: var(--text-secondary); }
+.markdown-body ol { @apply list-decimal pl-6 mb-4; color: var(--text-secondary); }
+.markdown-body li { @apply mb-1; }
+.markdown-body blockquote { @apply border-l-4 border-blue-500 pl-4 italic my-4 py-2; background-color: var(--bg-secondary); }
+.markdown-body code { @apply bg-slate-100 px-1 rounded font-mono text-sm text-blue-600; }
+
+.glass-nav {
+  background-color: rgba(var(--bg-primary), 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.hero-gradient {
+  background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.05), transparent),
+              radial-gradient(circle at bottom left, rgba(30, 64, 175, 0.05), transparent);
+}
