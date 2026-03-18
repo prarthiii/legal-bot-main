@@ -62,15 +62,15 @@ const FEATURES = [
 
 const STATS = [
   { label: "Legal Acts Covered", value: "2,500+" },
-  { label: "Case Precedents", value: "1M+" },
-  { label: "Active Users", value: "300K+" },
+  { label: "Court Cases", value: "1200+" },
+  { label: "Sections Summarized – Quick legal insights", value: "1500+" },
   { label: "Accuracy Rate", value: "99.2%" }
 ];
 
 const FAQS = [
-  { q: "What types of legal queries can Nyaya AI answer?", a: "Nyaya AI can answer queries related to the Constitution of India, Criminal Laws (BNS, BNSS, BSA), Civil Laws, Family Law, Property Law, and more." },
-  { q: "Is the information provided legally binding?", a: "No, Nyaya AI provides legal information and research assistance. It is not a substitute for professional legal advice from a qualified advocate." },
-  { q: "Does it support multiple languages?", a: "Yes, you can interact with Nyaya AI in English, Hindi, and several other Indian regional languages." }
+  { q: "What types of legal queries can LawSage answer?", a: "LawSage can answer queries related to the Constitution of India, Criminal Laws (BNS, BNSS, BSA), Civil Laws, Family Law, Property Law, and more." },
+  { q: "Is the information provided legally binding?", a: "No, LawSage provides legal information and research assistance. It is not a substitute for professional legal advice from a qualified advocate." },
+  { q: "Does it support multiple languages?", a: "Yes, you can interact with LawSage in English, Hindi, and several other Indian regional languages." }
 ];
 
 const LANGUAGES = ["English", "Hindi", "Marathi", "Bengali", "Tamil", "Telugu", "Gujarati", "Kannada"];
@@ -178,7 +178,7 @@ export default function App() {
         setMessages([
           {
             role: 'model',
-            text: language === 'Hindi' ? "नमस्ते। मैं न्याय AI हूँ, आपका भारतीय कानूनी सहायक। आज मैं कानूनी जानकारी या शोध में आपकी कैसे मदद कर सकता हूँ?" : "Namaste. I am Nyaya AI, your Indian legal assistant. How may I assist you with legal information or research today?",
+            text: language === 'Hindi' ? "नमस्ते। मैं न्याय AI हूँ, आपका भारतीय कानूनी सहायक। आज मैं कानूनी जानकारी या शोध में आपकी कैसे मदद कर सकता हूँ?" : "Namaste. I am LawSage, your Indian legal assistant. How may I assist you with legal information or research today?",
             timestamp: new Date()
           }
         ]);
@@ -305,7 +305,7 @@ export default function App() {
               <div className="p-1.5 bg-blue-600 rounded-lg">
                 <Scale className="w-5 h-5 text-white" />
               </div>
-              <span className="text-xl font-bold tracking-tight">Nyaya AI</span>
+              <span className="text-xl font-bold tracking-tight">LawSage</span>
             </div>
             <div className="hidden md:flex items-center gap-8 text-sm font-semibold text-[var(--text-secondary)]">
               <a href="#features" className="hover:text-blue-600 transition-colors">Features</a>
@@ -340,7 +340,7 @@ export default function App() {
             <motion.div>
               <div className="gsap-hero-title inline-flex items-center gap-2 px-4 py-1.5 bg-blue-50 text-blue-700 rounded-full text-xs font-bold uppercase tracking-wider mb-8 border border-blue-100">
                 <Users className="w-3.5 h-3.5" />
-                Trusted by 3,00,000+ Indians
+                Helping users navigate legal queries efficiently
               </div>
               <h1 className="gsap-hero-title text-6xl md:text-8xl font-bold mb-10 leading-[1.05] tracking-tight">
                 Empowering India with <br />
@@ -404,10 +404,10 @@ export default function App() {
               <h2 className="text-4xl md:text-5xl font-bold mb-6">Unmatched Legal Intelligence</h2>
               <p className="text-xl text-[var(--text-secondary)] max-w-2xl mx-auto">Powerful AI tools designed for lawyers, students, and citizens to navigate the Indian legal system.</p>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="opacity-100 grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               {FEATURES.map((feature, idx) => (
-                <div key={idx} className="gsap-feature-card bg-[var(--card-bg)] p-10 rounded-[40px] border border-[var(--border-color)] hover:shadow-2xl transition-all group hover:-translate-y-2 duration-500">
-                  <div className="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500 rotate-3 group-hover:rotate-0">
+                <div key={idx} className="gsap-feature-card bg-[var(--card-bg)] p-10 rounded-[40px] border border-[var(--border-color)] hover:shadow-2xl transition-all group hover:-translate-y-2 duration-9000">
+                  <div className="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-blue-600 group-hover:text-white transition-all duration-9000 rotate-3 group-hover:rotate-0">
                     {feature.icon}
                   </div>
                   <h3 className="text-2xl font-bold mb-4">{feature.title}</h3>
@@ -423,7 +423,7 @@ export default function App() {
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-3 gap-12">
               <div className="lg:col-span-1">
-                <h2 className="text-4xl md:text-5xl font-bold mb-8 leading-tight">How Nyaya AI <br /> Works for You</h2>
+                <h2 className="text-4xl md:text-5xl font-bold mb-8 leading-tight">How LawSage <br /> Works for You</h2>
                 <p className="text-lg text-[var(--text-secondary)] mb-10">Our advanced neural engine processes complex legal queries in three simple steps.</p>
                 <button 
                   onClick={() => setView('chat')}
@@ -471,7 +471,7 @@ export default function App() {
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-20 items-center">
               <div className="space-y-8">
-                <h2 className="text-4xl md:text-5xl font-bold leading-tight">Why Legal Professionals <br /> Choose Nyaya AI</h2>
+                <h2 className="text-4xl md:text-5xl font-bold leading-tight">Why Legal Professionals <br /> Choose LawSage</h2>
                 <div className="space-y-6">
                   {[
                     { title: "BNS & BNSS Ready", desc: "Fully updated with the latest criminal law reforms in India.", icon: <Zap className="w-5 h-5" /> },
@@ -500,11 +500,10 @@ export default function App() {
                     </div>
                     <div>
                       <h3 className="text-xl font-bold">Excellence in Legal Tech</h3>
-                      <p className="text-slate-400 text-sm">Award Winning Platform 2026</p>
                     </div>
                   </div>
                   <blockquote className="text-2xl font-serif italic mb-8 leading-relaxed">
-                    "Nyaya AI has transformed how our firm handles research. What used to take days now takes seconds with incredible accuracy."
+                    "LawSage can transform any law firm and handle research. What take days now takes seconds with incredible accuracy."
                   </blockquote>
                   <div className="flex items-center gap-4">
                     <div className="w-10 h-10 bg-slate-700 rounded-full" />
@@ -525,7 +524,7 @@ export default function App() {
             <div className="col-span-2">
               <div className="flex items-center gap-2 mb-6">
                 <Scale className="w-6 h-6 text-blue-600" />
-                <span className="text-2xl font-bold">Nyaya AI</span>
+                <span className="text-2xl font-bold">LawSage</span>
               </div>
               <p className="text-[var(--text-secondary)] max-w-sm leading-relaxed">
                 India's leading legal AI platform, empowering citizens and professionals with instant legal intelligence.
@@ -549,7 +548,7 @@ export default function App() {
             </div>
           </div>
           <div className="max-w-7xl mx-auto pt-8 border-t border-[var(--border-color)] flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-[var(--text-secondary)] text-xs font-bold uppercase tracking-widest">© 2026 Nyaya AI. All Rights Reserved.</p>
+            <p className="text-[var(--text-secondary)] text-xs font-bold uppercase tracking-widest">© 2026 LawSage. All Rights Reserved.</p>
             <div className="flex gap-6">
               <Globe className="w-4 h-4 text-slate-400" />
               <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Made in India</span>
@@ -570,7 +569,7 @@ export default function App() {
               <Scale className="w-5 h-5 text-white" />
             </button>
             <div>
-              <h1 className="text-lg font-bold tracking-tight">Nyaya AI</h1>
+              <h1 className="text-lg font-bold tracking-tight">LawSage</h1>
               <p className="text-[10px] uppercase tracking-widest text-[var(--text-secondary)] font-bold">Legal Assistant</p>
             </div>
           </div>
@@ -684,7 +683,7 @@ export default function App() {
             </button>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-              <span className="text-sm font-bold text-[var(--text-primary)] uppercase tracking-wider">Nyaya Engine Active</span>
+              <span className="text-sm font-bold text-[var(--text-primary)] uppercase tracking-wider">LawSage Engine Active</span>
             </div>
           </div>
           
@@ -701,7 +700,7 @@ export default function App() {
             <button 
               onClick={() => setMessages([{
                 role: 'model',
-                text: language === 'Hindi' ? "नमस्ते। मैं न्याय AI हूँ, आपका भारतीय कानूनी सहायक। आज मैं कानूनी जानकारी या शोध में आपकी कैसे मदद कर सकता हूँ?" : "Namaste. I am Nyaya AI, your Indian legal assistant. How may I assist you with legal information or research today?",
+                text: language === 'Hindi' ? "नमस्ते। मैं न्याय AI हूँ, आपका भारतीय कानूनी सहायक। आज मैं कानूनी जानकारी या शोध में आपकी कैसे मदद कर सकता हूँ?" : "Namaste. I am LawSage, your Indian legal assistant. How may I assist you with legal information or research today?",
                 timestamp: new Date()
               }])}
               className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-[var(--text-secondary)] hover:bg-slate-100 rounded-full transition-colors border border-[var(--border-color)]"
