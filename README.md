@@ -141,11 +141,6 @@ Additional:
 *  Lawyer connect feature
 *  Admin dashboard
 
----
-
-##  Demo
-
-> Add screenshots or screen recording here
 
 ---
 
