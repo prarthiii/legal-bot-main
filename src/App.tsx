@@ -113,6 +113,41 @@ export default function App() {
   const landingRef = useRef<HTMLDivElement>(null);
   const lastCallRef = useRef<number>(0);
 
+useEffect(() => {
+  const loadHistory = async () => {
+    try {
+      const res = await fetch("http://localhost:5000/history");
+      const data = await res.json();
+
+      const formattedMessages = [];
+
+      data.forEach((chat: any) => {
+        // user message
+        formattedMessages.push({
+          role: "user",
+          text: chat.message,
+          timestamp: new Date(chat.createdAt),
+        });
+
+        // bot reply
+        formattedMessages.push({
+          role: "model",
+          text: chat.response,
+          timestamp: new Date(chat.createdAt),
+          sources: []
+        });
+      });
+
+      setMessages(formattedMessages);
+
+    } catch (error) { 
+      console.error("Error loading history:", error);
+    }
+  };
+
+  loadHistory();
+}, []);
+  
   useLayoutEffect(() => {
     if (view === 'landing' && landingRef.current) {
       const ctx = gsap.context(() => {
@@ -231,48 +266,100 @@ export default function App() {
   //   }
   // };
 
-  const handleSend = async () => {
-  const now = Date.now();
+//   const handleSend = async () => {
+//   const now = Date.now();
 
-  // ⛔ Prevent rapid API spam (2 sec gap)
-  if (now - lastCallRef.current < 2000) return;
-  lastCallRef.current = now;
+//   // ⛔ Prevent rapid API spam (2 sec gap)
+//   if (now - lastCallRef.current < 2000) return;
+//   lastCallRef.current = now;
 
-  if (!input.trim() || isLoading) return;
+//   if (!input.trim() || isLoading) return;
 
-  const userMessage: Message = {
-    role: 'user',
-    text: input,
-    timestamp: new Date()
-  };
+//   const userMessage: Message = {
+//     role: 'user',
+//     text: input,
+//     timestamp: new Date()
+//   };
 
-  setMessages(prev => [...prev, userMessage]);
-  setInput('');
+//   setMessages(prev => [...prev, userMessage]);
+//   setInput('');
+//   setIsLoading(true);
+
+//   try {
+//     const response = await chatRef.current.sendMessage({ message: input });
+
+//     const modelMessage: Message = {
+//       role: 'model',
+//       text: response.text || "I apologize, I couldn't process that request.",
+//       timestamp: new Date(),
+//       sources: response.candidates?.[0]?.groundingMetadata?.groundingChunks?.map((chunk: any) => ({
+//         title: chunk.web?.title || "Source",
+//         uri: chunk.web?.uri || "#"
+//       }))
+//     };
+
+//     setMessages(prev => [...prev, modelMessage]);
+//   } catch (error) {
+//     console.error("Chat Error:", error);
+//     setMessages(prev => [...prev, {
+//       role: 'model',
+//       text: "An error occurred while connecting to the legal database. Please try again.",
+//       timestamp: new Date()
+//     }]);
+//   } finally {
+//     setIsLoading(false);
+//   }
+// };
+
+const handleSend = async () => {
+  if (!input) return;
+
   setIsLoading(true);
 
+  // ✅ ADD THIS (user message)
+  const userMessage: Message = {
+    role: "user",
+    text: input,
+    timestamp: new Date(),
+  };
+
+  setMessages((prev) => [...prev, userMessage]);
+
   try {
-    const response = await chatRef.current.sendMessage({ message: input });
+    const res = await fetch("http://localhost:5000/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ message: input }),
+    });
+
+    const data = await res.json();
 
     const modelMessage: Message = {
-      role: 'model',
-      text: response.text || "I apologize, I couldn't process that request.",
+      role: "model",
+      text: data.reply || "I apologize, I couldn't process that request.",
       timestamp: new Date(),
-      sources: response.candidates?.[0]?.groundingMetadata?.groundingChunks?.map((chunk: any) => ({
-        title: chunk.web?.title || "Source",
-        uri: chunk.web?.uri || "#"
-      }))
+      sources: []
     };
 
-    setMessages(prev => [...prev, modelMessage]);
+    setMessages((prev) => [...prev, modelMessage]);
+
   } catch (error) {
     console.error("Chat Error:", error);
-    setMessages(prev => [...prev, {
-      role: 'model',
-      text: "An error occurred while connecting to the legal database. Please try again.",
-      timestamp: new Date()
-    }]);
+
+    setMessages((prev) => [
+      ...prev,
+      {
+        role: "model",
+        text: "An error occurred while connecting to the legal database.",
+        timestamp: new Date(),
+      },
+    ]);
+
   } finally {
     setIsLoading(false);
+    setInput(""); // ✅ clear input
   }
 };
   
