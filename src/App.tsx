@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import Login from "./Login";
+import Register from "./Register";
 import { gsap } from 'gsap';
 import { 
   Send, 
@@ -99,7 +101,8 @@ const STEPS = [
 ];
 
 export default function App() {
-  const [view, setView] = useState<'landing' | 'chat'>('landing');
+  // const [view, setView] = useState<'landing' | 'chat'>('landing');
+  const [view, setView] = useState<'landing' | 'login' | 'register' | 'chat'>('landing');
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -113,23 +116,72 @@ export default function App() {
   const landingRef = useRef<HTMLDivElement>(null);
   const lastCallRef = useRef<number>(0);
 
+// useEffect(() => {
+
+//   const user = JSON.parse(localStorage.getItem("user"));
+//   const loadHistory = async () => {
+//     try {
+//       // const res = await fetch("http://localhost:5000/history/${user._id}");
+//       const res = await fetch(`http://localhost:5000/history/${user._id}`);
+//       const data = await res.json();
+
+//       if (!user?._id) {
+//   console.error("User not found or invalid");
+//   return;
+// }
+
+//       const formattedMessages = [];
+
+//       data.forEach((chat: any) => {
+//         // user message
+//         formattedMessages.push({
+//           role: "user",
+//           text: chat.message,
+//           timestamp: new Date(chat.createdAt),
+//         });
+
+//         // bot reply
+//         formattedMessages.push({
+//           role: "model",
+//           text: chat.response,
+//           timestamp: new Date(chat.createdAt),
+//           sources: []
+//         });
+//       });
+
+//       setMessages(formattedMessages);
+
+//     } catch (error) { 
+//       console.error("Error loading history:", error);
+//     }
+//   };
+
+//   loadHistory();
+// }, []);
+  
+
 useEffect(() => {
   const loadHistory = async () => {
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (!user?._id) {
+      console.error("User not found or not logged in");
+      return;
+    }
+
     try {
-      const res = await fetch("http://localhost:5000/history");
+      const res = await fetch(`http://localhost:5000/history/${user._id}`);
       const data = await res.json();
 
       const formattedMessages = [];
 
-      data.forEach((chat: any) => {
-        // user message
+      data.forEach((chat) => {
         formattedMessages.push({
           role: "user",
           text: chat.message,
           timestamp: new Date(chat.createdAt),
         });
 
-        // bot reply
         formattedMessages.push({
           role: "model",
           text: chat.response,
@@ -140,14 +192,14 @@ useEffect(() => {
 
       setMessages(formattedMessages);
 
-    } catch (error) { 
+    } catch (error) {
       console.error("Error loading history:", error);
     }
   };
 
   loadHistory();
 }, []);
-  
+
   useLayoutEffect(() => {
     if (view === 'landing' && landingRef.current) {
       const ctx = gsap.context(() => {
@@ -213,7 +265,7 @@ useEffect(() => {
         setMessages([
           {
             role: 'model',
-            text: language === 'Hindi' ? "नमस्ते। मैं न्याय AI हूँ, आपका भारतीय कानूनी सहायक। आज मैं कानूनी जानकारी या शोध में आपकी कैसे मदद कर सकता हूँ?" : "Namaste. I am LawSage, your Indian legal assistant. How may I assist you with legal information or research today?",
+            text: language === 'Hindi' ? "नमस्ते। मैं LawSage AI हूँ, आपका भारतीय कानूनी सहायक। आज मैं कानूनी जानकारी या शोध में आपकी कैसे मदद कर सकता हूँ?" : "Namaste. I am LawSage, your Indian legal assistant. How may I assist you with legal information or research today?",
             timestamp: new Date()
           }
         ]);
@@ -227,90 +279,13 @@ useEffect(() => {
     }
   }, [messages]);
 
-  // const handleSend = async () => {
-  //   if (!input.trim() || isLoading) return;
-
-  //   const userMessage: Message = {
-  //     role: 'user',
-  //     text: input,
-  //     timestamp: new Date()
-  //   };
-
-  //   setMessages(prev => [...prev, userMessage]);
-  //   setInput('');
-  //   setIsLoading(true);
-
-  //   try {
-  //     const response = await chatRef.current.sendMessage({ message: input });
-      
-  //     const modelMessage: Message = {
-  //       role: 'model',
-  //       text: response.text || "I apologize, I couldn't process that request.",
-  //       timestamp: new Date(),
-  //       sources: response.candidates?.[0]?.groundingMetadata?.groundingChunks?.map((chunk: any) => ({
-  //         title: chunk.web?.title || "Source",
-  //         uri: chunk.web?.uri || "#"
-  //       }))
-  //     };
-
-  //     setMessages(prev => [...prev, modelMessage]);
-  //   } catch (error) {
-  //     console.error("Chat Error:", error);
-  //     setMessages(prev => [...prev, {
-  //       role: 'model',
-  //       text: "An error occurred while connecting to the legal database. Please try again.",
-  //       timestamp: new Date()
-  //     }]);
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // };
-
-//   const handleSend = async () => {
-//   const now = Date.now();
-
-//   // ⛔ Prevent rapid API spam (2 sec gap)
-//   if (now - lastCallRef.current < 2000) return;
-//   lastCallRef.current = now;
-
-//   if (!input.trim() || isLoading) return;
-
-//   const userMessage: Message = {
-//     role: 'user',
-//     text: input,
-//     timestamp: new Date()
-//   };
-
-//   setMessages(prev => [...prev, userMessage]);
-//   setInput('');
-//   setIsLoading(true);
-
-//   try {
-//     const response = await chatRef.current.sendMessage({ message: input });
-
-//     const modelMessage: Message = {
-//       role: 'model',
-//       text: response.text || "I apologize, I couldn't process that request.",
-//       timestamp: new Date(),
-//       sources: response.candidates?.[0]?.groundingMetadata?.groundingChunks?.map((chunk: any) => ({
-//         title: chunk.web?.title || "Source",
-//         uri: chunk.web?.uri || "#"
-//       }))
-//     };
-
-//     setMessages(prev => [...prev, modelMessage]);
-//   } catch (error) {
-//     console.error("Chat Error:", error);
-//     setMessages(prev => [...prev, {
-//       role: 'model',
-//       text: "An error occurred while connecting to the legal database. Please try again.",
-//       timestamp: new Date()
-//     }]);
-//   } finally {
-//     setIsLoading(false);
-//   }
-// };
-
+  if (view === 'login') {
+  return <Login setView={setView} />;
+}
+ if (view === 'register') {
+    return <Register setView={setView} />;
+  }
+  
 const handleSend = async () => {
   if (!input) return;
 
@@ -323,6 +298,8 @@ const handleSend = async () => {
     timestamp: new Date(),
   };
 
+  const user = JSON.parse(localStorage.getItem("user"));
+
   setMessages((prev) => [...prev, userMessage]);
 
   try {
@@ -331,7 +308,9 @@ const handleSend = async () => {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ message: input }),
+      body: JSON.stringify({ message: input,
+        userId: user._id
+       }),
     });
 
     const data = await res.json();
@@ -409,12 +388,18 @@ const handleSend = async () => {
                 {theme === 'dark' && <Moon className="w-5 h-5" />}
                 {theme === 'sepia' && <Coffee className="w-5 h-5" />}
               </button>
-              <button 
-                onClick={() => setView('chat')}
-                className="bg-blue-600 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-200"
-              >
-                Ask for Free
-              </button>
+             <button
+  onClick={() => setView("login")}
+  className="btn btn-primary px-6 py-3 rounded-full shadow-lg hover:scale-105 transition-all duration-200"
+>
+  Login
+</button>
+<button
+  onClick={() => setView("register")}
+  className="btn btn-secondary px-6 py-3 rounded-full shadow-lg hover:scale-105 transition-all duration-200"
+>
+  Register
+</button>
             </div>
           </div>
         </nav>
