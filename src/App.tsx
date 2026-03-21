@@ -160,15 +160,61 @@ export default function App() {
 // }, []);
   
 
+// useEffect(() => {
+//   const loadHistory = async () => {
+//     const user = JSON.parse(localStorage.getItem("user"));
+
+//     if (!user?._id) {
+//       console.error("User not found or not logged in");
+//       return;
+//     }
+
+//     try {
+//       const res = await fetch(`http://localhost:5000/history/${user._id}`);
+//       const data = await res.json();
+
+//       const formattedMessages = [];
+
+//       data.forEach((chat) => {
+//         formattedMessages.push({
+//           role: "user",
+//           text: chat.message,
+//           timestamp: new Date(chat.createdAt),
+//         });
+
+//         formattedMessages.push({
+//           role: "model",
+//           text: chat.response,
+//           timestamp: new Date(chat.createdAt),
+//           sources: []
+//         });
+//       });
+
+//       setMessages(formattedMessages);
+
+//     } catch (error) {
+//       console.error("Error loading history:", error);
+//     }
+//   };
+
+//   loadHistory();
+// }, []);
+
+
+
+
+
+const [user, setUser] = useState(null);
 useEffect(() => {
+  
+  const storedUser = JSON.parse(localStorage.getItem("user"));
+  setUser(storedUser);
+}, []);
+
+useEffect(() => {
+  if (!user?._id) return;
+
   const loadHistory = async () => {
-    const user = JSON.parse(localStorage.getItem("user"));
-
-    if (!user?._id) {
-      console.error("User not found or not logged in");
-      return;
-    }
-
     try {
       const res = await fetch(`http://localhost:5000/history/${user._id}`);
       const data = await res.json();
@@ -198,7 +244,10 @@ useEffect(() => {
   };
 
   loadHistory();
-}, []);
+  
+
+}, [user]); // 🔥 THIS IS THE KEY
+
 
   useLayoutEffect(() => {
     if (view === 'landing' && landingRef.current) {
@@ -280,7 +329,7 @@ useEffect(() => {
   }, [messages]);
 
   if (view === 'login') {
-  return <Login setView={setView} />;
+  return <Login setView={setView} setUser={setUser} />;
 }
  if (view === 'register') {
     return <Register setView={setView} />;

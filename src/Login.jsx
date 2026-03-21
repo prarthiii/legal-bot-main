@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function Login({ setView }) {
+export default function Login({ setView, setUser }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);

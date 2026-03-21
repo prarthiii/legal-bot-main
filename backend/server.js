@@ -77,31 +77,32 @@ app.post("/chat", async (req, res) => {
 //   }
 // });
 
-app.get("/history/:userId", async (req, res) => {
-  const chats = await Chat.find({ userId: req.params.userId });
-  res.json(chats);
-});
-
 // app.get("/history/:userId", async (req, res) => {
-//   try {
-//     const { userId } = req.params;
-
-//     // ✅ validate userId
-//     if (!mongoose.Types.ObjectId.isValid(userId)) {
-//       return res.status(400).json({ error: "Invalid userId" });
-//     }
-
-//     const chats = await Chat.find({ userId }).sort({ createdAt: 1 });
-
-//     res.json(chats);
-
-//   } catch (err) {
-//     console.error("HISTORY ERROR:", err);
-//     res.status(500).json({ error: "Failed to fetch history" });
-//   }
+//   const chats = await Chat.find({ userId: req.params.userId });
+//   res.json(chats);
 // });
 
-// ✅ Start server
+app.get("/history/:userId", async (req, res) => {
+  try {
+    const { userId } = req.params;
+
+    // ✅ validate userId
+    if (!mongoose.Types.ObjectId.isValid(userId)) {
+      return res.status(400).json({ error: "Invalid userId" });
+    }
+
+    const chats = await Chat.find({ userId }).sort({ createdAt: 1 });
+
+    res.json(chats);
+
+  } catch (err) {
+    console.error("HISTORY ERROR:", err);
+    res.status(500).json({ error: "Failed to fetch history" });
+  }
+});
+
+
+
 app.listen(process.env.PORT, () => {
   console.log(`Server running on port ${process.env.PORT}`);
 });
